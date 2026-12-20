@@ -23,7 +23,7 @@ location = st.text_input("Zona analizată (ex.: Centru, Nord, Vest)", placeholde
 
 if uploaded_file:
     image = Image.open(uploaded_file).convert("RGB")
-    st.image(image, caption="Imaginea încărcată", use_container_width=True)
+    st.image(image, caption="Imaginea încărcată", width="stretch")
 
     if st.button("Analizează imaginea", type="primary"):
         try:
@@ -55,7 +55,7 @@ if uploaded_file:
             st.success("Analiza a fost finalizată.")
             left, right = st.columns(2)
             with left:
-                st.image(overlay, caption="Vegetația identificată de AI", use_container_width=True)
+                st.image(overlay, caption="Vegetația identificată de AI", width="stretch")
             with right:
                 st.metric("Vegetație estimată", f"{vegetation_percent:.1f}%")
                 st.metric("Restul imaginii", f"{other_percent:.1f}%")
